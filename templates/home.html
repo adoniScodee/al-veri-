@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kuşadası Rehberi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>#map { height: 500px; }</style>
+</head>
+<body class="bg-light">
+  <div class="container mt-4">
+    <h2>Kuşadası Alışveriş & Yeme İçme Noktaları</h2>
+    <a href="/logout" class="btn btn-danger float-end">Çıkış Yap</a>
+    <div id="map" class="my-4"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([37.8611, 27.2635], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    const places = {{ places|tojson }};
+    for (let p of places) {
+      L.marker([p[2], p[3]]).addTo(map)
+        .bindPopup(`<b>${p[0]}</b><br>${p[1]}`);
+    }
+  </script>
+</body>
+</html>
